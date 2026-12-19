@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+streamlit
+fastapi
+uvicorn[standard]
+joblib
+python-dotenv
+google-genai
+boto3
+pydantic
+pytest
+httpx
