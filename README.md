@@ -62,6 +62,32 @@ Linear Regression achieved slightly lower error across all three evaluation metr
 ### Machine Learning Model Comparison
 
 ![Model Comparison](screenshots/model_comparison.png)
+## Anomaly Detection
+
+An Isolation Forest model is used to identify unusual patterns in the synthetic cloud billing dataset.
+
+**Implementation:**
+- Algorithm: Isolation Forest
+- Number of estimators: 200
+- Contamination parameter: 0.05 (5%)
+- Features: Usage quantity, unit rate, cost, and month
+- Feature scaling: StandardScaler
+
+**Detection Results:**
+
+| Category | Records |
+|---|---:|
+| Total billing records | 3,000 |
+| Normal records | 2,850 |
+| Model-flagged anomalies | 150 |
+
+The model assigns an anomaly score and label to each billing record. These are model-flagged unusual patterns, not confirmed billing errors.
+
+**Visualizations**
+
+![Anomaly Detection](screenshots/anomaly_detection.png)
+
+![Anomalies by Service](screenshots/anomaly_distribution.png)
 
 ## Project Structure
 
@@ -82,18 +108,20 @@ AI-Cloud-Cost-Optimizer/
 │   │   ├── feature_engineering.py
 │   │   ├── advanced_eda.py
 │   │   ├── cost_analysis.py
-│   │   └── plot_forecasting_results.py
+│   │   ├── plot_forecasting_results.py
+│   │   └── visualize_anomalies.py
 │   └── ml/
 │       ├── prepare_training_data.py
 │       ├── train_linear_regression.py
 │       ├── train_random_forest.py
-│       └── evaluate_models.py
+│       ├── evaluate_models.py
+│       └── detect_anomalies.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-## Reproducing the Forecasting Pipeline
+## Reproducing the Project
 
 Install the project dependencies in your Python environment, then run these commands from the project root:
 
@@ -104,6 +132,8 @@ python -m src.ml.train_linear_regression
 python -m src.ml.train_random_forest
 python -m src.ml.evaluate_models
 python -m src.analysis.plot_forecasting_results
+python -m src.ml.detect_anomalies
+python -m src.analysis.visualize_anomalies
 ```
 
 The scripts generate processed datasets, trained models, evaluation results, predictions, and visualization images.
@@ -114,17 +144,15 @@ The scripts generate processed datasets, trained models, evaluation results, pre
 - **Day 2:** Synthetic cloud billing dataset generation and validation.
 - **Day 3:** Exploratory data analysis and feature engineering.
 - **Day 4:** Cost forecasting using Linear Regression and Random Forest, model evaluation, and visualization.
-
+- **Day 5:** Anomaly detection using Isolation Forest, anomaly analysis, and visualization.
 ## Future Work
-
 1. Improve forecasting models and evaluate additional algorithms.
-2. Implement anomaly detection using Isolation Forest.
-3. Develop intelligent cloud resource optimization recommendations.
-4. Build an interactive Streamlit dashboard.
-5. Develop a FastAPI backend.
-6. Integrate Google Gemini AI for intelligent insights.
-7. Integrate real AWS billing data.
-8. Containerize and explore deployment using Docker and AWS.
+2. Develop intelligent cloud resource optimization recommendations.
+3. Build an interactive Streamlit dashboard.
+4. Develop a FastAPI backend.
+5. Integrate Google Gemini AI for intelligent insights.
+6. Integrate real AWS billing data.
+7. Containerize and explore deployment using Docker and AWS.
 
 ## Disclaimer
 
