@@ -13,6 +13,10 @@ An intelligent cloud cost analysis and forecasting system using Python, Machine 
 - Model evaluation using MAE, RMSE, and MAPE
 - Actual vs. predicted cost visualization
 - Model performance comparison
+- Rule-based cloud cost optimization recommendations
+- High-cost service and high-usage analysis
+- Anomaly-based billing review recommendations
+- Estimated potential savings analysis
 
 ## Technology Stack
 
@@ -89,6 +93,33 @@ The model assigns an anomaly score and label to each billing record. These are m
 
 ![Anomalies by Service](screenshots/anomaly_distribution.png)
 
+## Cloud Cost Optimization Recommendations
+
+A rule-based recommendation engine analyzes the synthetic billing dataset and generates suggestions for reviewing cloud resource usage and spending.
+
+**Recommendation Rules:**
+- High Service Cost: Identifies services contributing at least 20% of total cloud expenditure.
+- High Usage: Flags records with usage above the 95th percentile threshold.
+- Anomaly Review: Recommends investigation of billing records flagged by the Isolation Forest model.
+
+**Results:**
+
+| Recommendation Type | Count |
+|---|---:|
+| High Service Cost | 2 |
+| High Usage | 16 |
+| Anomaly Review | 14 |
+| Total | 32 |
+
+The engine calculates illustrative potential savings using heuristic estimates. These estimates are not guaranteed savings, and different recommendation categories may overlap. Anomaly review recommendations do not assume that flagged spending can be eliminated.
+
+**Visualizations:**
+
+![Cloud Cost by Service](screenshots/optimization_by_service.png)
+
+![Estimated Potential Savings](screenshots/potential_savings.png)
+
+![Recommendation Summary](screenshots/recommendation_summary.png)
 ## Project Structure
 
 ```text
@@ -110,15 +141,16 @@ AI-Cloud-Cost-Optimizer/
 │   │   ├── cost_analysis.py
 │   │   ├── plot_forecasting_results.py
 │   │   └── visualize_anomalies.py
-│   └── ml/
-│       ├── prepare_training_data.py
-│       ├── train_linear_regression.py
-│       ├── train_random_forest.py
-│       ├── evaluate_models.py
-│       └── detect_anomalies.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+│   ├── ml/
+│   │   ├── prepare_training_data.py
+│   │   ├── train_linear_regression.py
+│   │   ├── train_random_forest.py
+│   │   ├── evaluate_models.py
+│   │   └── detect_anomalies.py
+│   └── optimization/
+│       ├── __init__.py
+│       ├── recommendations.py
+│       └── visualize_recommendations.py
 ```
 
 ## Reproducing the Project
@@ -134,6 +166,8 @@ python -m src.ml.evaluate_models
 python -m src.analysis.plot_forecasting_results
 python -m src.ml.detect_anomalies
 python -m src.analysis.visualize_anomalies
+python -m src.optimization.recommendations
+python -m src.optimization.visualize_recommendations
 ```
 
 The scripts generate processed datasets, trained models, evaluation results, predictions, and visualization images.
@@ -145,14 +179,18 @@ The scripts generate processed datasets, trained models, evaluation results, pre
 - **Day 3:** Exploratory data analysis and feature engineering.
 - **Day 4:** Cost forecasting using Linear Regression and Random Forest, model evaluation, and visualization.
 - **Day 5:** Anomaly detection using Isolation Forest, anomaly analysis, and visualization.
+- **Day 6:** Rule-based cloud cost optimization recommendations and visualization.
+
 ## Future Work
+
 1. Improve forecasting models and evaluate additional algorithms.
-2. Develop intelligent cloud resource optimization recommendations.
+2. Improve recommendation logic using real cloud resource utilization metrics.
 3. Build an interactive Streamlit dashboard.
 4. Develop a FastAPI backend.
 5. Integrate Google Gemini AI for intelligent insights.
 6. Integrate real AWS billing data.
 7. Containerize and explore deployment using Docker and AWS.
+
 
 ## Disclaimer
 
