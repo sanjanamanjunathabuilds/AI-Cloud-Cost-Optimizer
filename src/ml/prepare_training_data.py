@@ -13,11 +13,11 @@ def prepare_training_data():
     df = df.sort_values("date").reset_index(drop=True)
 
     # Date-based features
-    df["day_of_week"] = df["date"].dt.dayofweek
+    df["day_of_week"] = df["date"].dt.day_of_week
     df["day_of_month"] = df["date"].dt.day
     df["month"] = df["date"].dt.month
     df["quarter"] = df["date"].dt.quarter
-    df["day_of_year"] = df["date"].dt.dayofyear
+    df["day_of_year"] = df["date"].dt.day_of_year
 
     # Trend feature
     df["trend_index"] = range(len(df))

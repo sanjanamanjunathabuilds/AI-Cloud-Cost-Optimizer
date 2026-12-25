@@ -13,9 +13,9 @@ df["day"] = df["billing_date"].dt.day
 df["month"] = df["billing_date"].dt.month
 df["year"] = df["billing_date"].dt.year
 df["quarter"] = df["billing_date"].dt.quarter
-df["day_of_week"] = df["billing_date"].dt.dayofweek
+df["day_of_week"] = df["billing_date"].dt.day_of_week
 df["is_weekend"] = (
-    df["billing_date"].dt.dayofweek >= 5
+    df["billing_date"].dt.day_of_week >= 5
 ).astype(int)
 
 # Encode categorical columns
@@ -46,7 +46,7 @@ daily_cost["day"] = daily_cost["billing_date"].dt.day
 daily_cost["month"] = daily_cost["billing_date"].dt.month
 daily_cost["year"] = daily_cost["billing_date"].dt.year
 daily_cost["quarter"] = daily_cost["billing_date"].dt.quarter
-daily_cost["day_of_week"] = daily_cost["billing_date"].dt.dayofweek
+daily_cost["day_of_week"] = daily_cost["billing_date"].dt.day_of_week
 daily_cost["is_weekend"] = (
     daily_cost["day_of_week"] >= 5
 ).astype(int)
