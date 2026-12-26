@@ -13,3 +13,4 @@ boto3
 pydantic
 pytest
 httpx
+plotly
