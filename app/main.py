@@ -1,6 +1,6 @@
 
 from pathlib import Path
-
+import requests
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -19,7 +19,25 @@ ANOMALY_FILE = DATA / "processed" / "anomaly_detection_results.csv"
 PREDICTION_FILE = DATA / "processed" / "model_predictions.csv"
 EVALUATION_FILE = DATA / "processed" / "model_evaluation.csv"
 RECOMMENDATION_FILE = DATA / "processed" / "optimization_recommendations.csv"
+# --------------------------------------------------
+# FASTAPI CONNECTION
+# --------------------------------------------------
 
+API_BASE_URL = "http://127.0.0.1:8000"
+
+
+@st.cache_data(ttl=30)
+def get_api_data(endpoint):
+    try:
+        response = requests.get(
+            f"{API_BASE_URL}/{endpoint}",
+            timeout=3,
+        )
+        response.raise_for_status()
+        return response.json()
+
+    except requests.RequestException:
+        return None
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
@@ -243,6 +261,23 @@ with st.sidebar:
     st.caption("Python • Machine Learning • Streamlit")
 
     st.divider()
+
+    api_health = get_api_data("health")
+
+    if api_health and api_health.get("status") == "healthy":
+        st.success("FastAPI: Connected")
+
+        api_summary = get_api_data("summary")
+
+        if api_summary:
+            st.metric(
+                "API Cloud Spending",
+                f"${api_summary['total_spending_usd']:,.2f}",
+            )
+
+    else:
+        st.warning("FastAPI: Offline")
+
 
     st.markdown(
         '<p class="small-note">'
